@@ -1,0 +1,4 @@
+@theme {
+  /* This ensures Tailwind 4 initializes its theme engine */
+}
+@import "tailwindcss";

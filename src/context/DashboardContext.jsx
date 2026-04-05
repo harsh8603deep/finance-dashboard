@@ -22,6 +22,7 @@ export const DashboardProvider = ({ children }) => {
     );
   }, [transactions, searchTerm]);
 
+  // calculating total balance from expenses and income
   const totals = useMemo(() => {
     const income = transactions.filter(t => t.type === 'income').reduce((a, b) => a + b.amount, 0);
     const expenses = transactions.filter(t => t.type === 'expense').reduce((a, b) => a + b.amount, 0);

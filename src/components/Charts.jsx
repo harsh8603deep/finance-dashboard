@@ -79,6 +79,7 @@ export const Charts = () => {
         </h3>
         <div className="h-64">
           <ResponsiveContainer width="100%" height="100%">
+            {/* creates pieChart in Donut shape with a small hole in the middle */}
             <PieChart>
               <Pie
                 data={categoryData}
@@ -93,6 +94,7 @@ export const Charts = () => {
               </Pie>
               <Tooltip />
 
+              {/* Adds legend in top right corner */}
               <Legend
                 layout="vertical"
                 verticalAlign="top"

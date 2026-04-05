@@ -18,6 +18,8 @@ export const TransactionTable = () => {
               onChange={(e) => setSearchTerm(e.target.value)}
             />
           </div>
+
+          {/* if user is admin then a  plus(+) button will be displayed for adding */}
           {role === 'admin' && (
             <button className="bg-blue-600 text-white px-4 py-2 rounded-lg text-sm flex items-center gap-2 hover:bg-blue-700">
               <Plus size={16} /> Add
@@ -26,6 +28,7 @@ export const TransactionTable = () => {
         </div>
       </div>
       <div className="overflow-x-auto">
+        {/* table for expenses or income */}
         <table className="w-full text-left text-sm">
           <thead className="bg-gray-50 text-black-200 uppercase font-normal">
             <tr>
@@ -36,6 +39,8 @@ export const TransactionTable = () => {
               {role === 'admin' && <th className="px-6 py-4">Actions</th>}
             </tr>
           </thead>
+
+          {/* adds a line for clear and clean representation */}
           <tbody className="divide-y">
             {filteredTransactions.map((t) => (
               <tr key={t.id} className="hover:bg-gray-50 transition">
@@ -49,6 +54,8 @@ export const TransactionTable = () => {
                 <td className={`px-6 py-4 font-bold ${t.type === 'income' ? 'text-green-600' : 'text-red-600'}`}>
                   ${t.amount.toLocaleString()}
                 </td>
+                
+                {/* if user is admin adds a column for update and delete data from the table */}
                 {role === 'admin' && (
                   <td className="px-6 py-4 flex gap-3">
                     <Edit2 size={16} className="text-gray-400 cursor-pointer hover:text-blue-600" />
